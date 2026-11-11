@@ -2,7 +2,6 @@ package com.mycompany.desamonitor;
 
 public class FasilitasUmum extends Infrastruktur {
 
-    // Contoh: Masjid, Lapangan olahraga, Balai desa, Posyandu
     private String jenisFasilitas;
 
     public FasilitasUmum(String id, String nama, String lokasi,

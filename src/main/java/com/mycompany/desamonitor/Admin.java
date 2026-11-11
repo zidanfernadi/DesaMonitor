@@ -14,7 +14,6 @@ public class Admin {
         return username;
     }
 
-    // Password tidak diberi getter agar tidak bisa dibaca dari luar class
     public boolean login(String usernameInput, String passwordInput) {
         return username.equals(usernameInput) && password.equals(passwordInput);
     }

@@ -3,10 +3,6 @@ package com.mycompany.desamonitor;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-/**
- * DesaMonitor - Sistem Informasi Geografis untuk pemantauan dan
- * pelaporan kondisi infrastruktur desa (versi konsol).
- */
 public class Main {
 
     private static Scanner input = new Scanner(System.in);
@@ -41,9 +37,6 @@ public class Main {
         input.close();
     }
 
-    // =====================================================
-    // MENU MASYARAKAT
-    // =====================================================
     private static void menuMasyarakat() {
         boolean kembali = false;
 
@@ -76,7 +69,6 @@ public class Main {
         }
     }
 
-    // Peta versi konsol: peta teks (posisi titik sesuai koordinat) dan daftar titik lokasi
     private static void tampilkanPeta() {
         ArrayList<Infrastruktur> daftar = sistem.getDaftarInfrastruktur();
         System.out.println("\n=== PETA INFRASTRUKTUR DESA ===");
@@ -95,7 +87,6 @@ public class Main {
             }
         }
 
-        // Mencari batas koordinat agar semua titik muat di dalam peta
         double minLat = daftar.get(0).getLatitude();
         double maxLat = minLat;
         double minLon = daftar.get(0).getLongitude();
@@ -113,8 +104,7 @@ public class Main {
             if (maxLon > minLon) {
                 k = (int) Math.round((inf.getLongitude() - minLon) / (maxLon - minLon) * (kolom - 1));
             }
-            if (maxLat > minLat) {
-                // Latitude makin besar = makin ke utara = baris makin atas
+            if (maxLat > minLat) {               
                 b = (int) Math.round((maxLat - inf.getLatitude()) / (maxLat - minLat) * (baris - 1));
             }
             if (grid[b][k] == '.') {
@@ -189,9 +179,6 @@ public class Main {
         }
     }
 
-    // =====================================================
-    // MENU ADMIN
-    // =====================================================
     private static boolean loginAdmin() {
         System.out.println("\n--- LOGIN ADMIN ---");
         int percobaan = 0;
@@ -284,8 +271,6 @@ public class Main {
 
         try {
             Infrastruktur baru = null;
-
-            // Opsi kondisi dan data tambahan menyesuaikan jenis yang dipilih
             switch (jenis) {
                 case 1:
                     Jalan jalanBaru = new Jalan(id, nama, lokasi, lat, lon, "Sudah diaspal",
@@ -329,7 +314,6 @@ public class Main {
         }
     }
 
-    // Menampilkan opsi kondisi sesuai jenis infrastruktur, lalu mengembalikan pilihan
     private static String pilihKondisi(Infrastruktur inf) {
         String[] opsi = inf.getOpsiKondisi();
         System.out.println("Kondisi " + inf.getJenis() + ":");
@@ -434,7 +418,6 @@ public class Main {
         System.out.println();
         laporan.tampilkanInfo();
 
-        // Opsi yang tampil menyesuaikan status laporan saat ini
         String status = laporan.getStatus();
         if (status.equals(Laporan.MENUNGGU)) {
             System.out.println("\n1. Terima laporan (ubah ke '" + Laporan.DITANGANI + "')");
@@ -466,9 +449,6 @@ public class Main {
         }
     }
 
-    // =====================================================
-    // METHOD BANTU INPUT (Scanner + try-catch)
-    // =====================================================
     private static int bacaAngka(String pesan, int min, int max) {
         while (true) {
             System.out.print(pesan + " [" + min + "-" + max + "]: ");

@@ -1,24 +1,16 @@
 package com.mycompany.desamonitor;
 
-/**
- * Laporan kerusakan infrastruktur dari masyarakat.
- * Status: Menunggu pemeriksaan -> Sedang ditangani -> Selesai
- * atau Menunggu pemeriksaan -> Ditolak (dengan alasan).
- */
 public class Laporan {
 
-    // Konstanta status (static final)
     public static final String MENUNGGU = "Menunggu pemeriksaan";
     public static final String DITANGANI = "Sedang ditangani";
     public static final String SELESAI = "Selesai";
     public static final String DITOLAK = "Ditolak";
 
-    // Pilihan jenis infrastruktur pada formulir laporan
     public static final String[] JENIS = {
         "Jalan", "Lampu Jalan", "Jembatan", "Drainase", "Fasilitas Umum"
     };
 
-    // Penghitung untuk membuat kode laporan otomatis
     private static int jumlahLaporan = 0;
 
     private String kode;
@@ -95,7 +87,6 @@ public class Laporan {
         this.deskripsi = deskripsi.trim();
     }
 
-    // Perubahan status hanya boleh mengikuti alur yang benar
     public void terima(String keterangan) {
         if (!status.equals(MENUNGGU)) {
             throw new IllegalStateException("Hanya laporan berstatus '" + MENUNGGU + "' yang bisa diterima.");
