@@ -1,0 +1,209 @@
+/* DesaMonitor - tampilan sederhana: putih, abu hangat, satu warna hijau tua */
+
+.root {
+    -warna-utama: #2f5d3a;
+    -warna-utama-gelap: #244a2d;
+    -warna-latar: #f3f4f1;
+    -warna-garis: #d4d8cf;
+    -warna-teks: #1f2a24;
+    -warna-redup: #5c665f;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -warna-teks;
+    -fx-background-color: -warna-latar;
+    -fx-accent: -warna-utama;
+    -fx-focus-color: -warna-utama;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ---------- Header ---------- */
+.header {
+    -fx-background-color: -warna-utama;
+    -fx-padding: 12 20 12 20;
+}
+.app-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.app-subtitle {
+    -fx-text-fill: #cfe0d3;
+    -fx-font-size: 12px;
+}
+.header-user {
+    -fx-text-fill: white;
+}
+.header-button {
+    -fx-background-color: transparent;
+    -fx-border-color: white;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-padding: 6 14 6 14;
+}
+.header-button:hover {
+    -fx-background-color: -warna-utama-gelap;
+}
+
+/* ---------- Tab ---------- */
+.tab-pane > .tab-header-area {
+    -fx-padding: 6 0 0 12;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-pref-width: 150;
+    -fx-padding: 6 0 6 0;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-label {
+    -fx-font-size: 13px;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected > .tab-container > .tab-label {
+    -fx-font-weight: bold;
+}
+
+/* ---------- Halaman dan panel ---------- */
+.page {
+    -fx-background-color: -warna-latar;
+    -fx-padding: 16;
+}
+.panel {
+    -fx-background-color: white;
+    -fx-border-color: -warna-garis;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+}
+.panel-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+.field-label {
+    -fx-text-fill: -warna-redup;
+    -fx-font-size: 12px;
+}
+.hint {
+    -fx-text-fill: -warna-redup;
+}
+.judul-halaman {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Tombol ---------- */
+.button {
+    -fx-cursor: hand;
+}
+.btn-primary {
+    -fx-background-color: -warna-utama;
+    -fx-text-fill: white;
+    -fx-background-radius: 3;
+    -fx-padding: 7 16 7 16;
+    -fx-font-weight: bold;
+}
+.btn-primary:hover {
+    -fx-background-color: -warna-utama-gelap;
+}
+.btn-primary:disabled {
+    -fx-opacity: 0.45;
+}
+.btn-bahaya {
+    -fx-background-color: white;
+    -fx-text-fill: #b3261e;
+    -fx-border-color: #b3261e;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 7 16 7 16;
+}
+.btn-bahaya:hover {
+    -fx-background-color: #fbeceb;
+}
+
+/* ---------- Pesan ---------- */
+.pesan-error {
+    -fx-text-fill: #b3261e;
+}
+.pesan-sukses {
+    -fx-text-fill: #1e6b2e;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Tabel ---------- */
+.table-view {
+    -fx-border-color: -warna-garis;
+    -fx-background-color: white;
+}
+.table-view .column-header-background {
+    -fx-background-color: #eceee8;
+}
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -warna-teks;
+}
+.table-row-cell:selected {
+    -fx-background-color: #dce8de;
+}
+.table-row-cell:selected .text,
+.table-row-cell:selected .label {
+    -fx-fill: -warna-teks;
+    -fx-text-fill: -warna-teks;
+}
+
+/* ---------- Peta ---------- */
+.peta {
+    -fx-background-color: #e8ede4;
+    -fx-border-color: -warna-garis;
+}
+.garis-peta {
+    -fx-stroke: #d3dacd;
+}
+.teks-peta {
+    -fx-fill: -warna-redup;
+    -fx-font-size: 11px;
+}
+.titik {
+    -fx-stroke: white;
+    -fx-stroke-width: 2;
+    -fx-cursor: hand;
+}
+.titik.tingkat-0 { -fx-fill: #2e7d32; }
+.titik.tingkat-1 { -fx-fill: #b26a00; }
+.titik.tingkat-2 { -fx-fill: #b3261e; }
+.titik.terpilih {
+    -fx-stroke: #1f2a24;
+    -fx-stroke-width: 3;
+}
+
+/* ---------- Badge kondisi dan status ---------- */
+.badge {
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 3;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.badge.tingkat-0 { -fx-background-color: #e3f1e4; -fx-text-fill: #1e6b2e; }
+.badge.tingkat-1 { -fx-background-color: #fbefd9; -fx-text-fill: #8a5300; }
+.badge.tingkat-2 { -fx-background-color: #fbe6e4; -fx-text-fill: #9c1f18; }
+.badge.status-menunggu  { -fx-background-color: #fbefd9; -fx-text-fill: #8a5300; }
+.badge.status-ditangani { -fx-background-color: #e1edf6; -fx-text-fill: #1c5683; }
+.badge.status-selesai   { -fx-background-color: #e3f1e4; -fx-text-fill: #1e6b2e; }
+.badge.status-ditolak   { -fx-background-color: #ebebe8; -fx-text-fill: #4a4f4b; }
+
+/* ---------- Kartu angka (dashboard) ---------- */
+.stat-card {
+    -fx-background-color: white;
+    -fx-border-color: -warna-garis;
+    -fx-padding: 12 16 12 16;
+    -fx-min-width: 150;
+}
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+.stat-label {
+    -fx-text-fill: -warna-redup;
+    -fx-font-size: 12px;
+}
+.stat-card.perhatian {
+    -fx-border-color: #b26a00;
+    -fx-border-width: 0 0 0 4;
+}
